@@ -1,0 +1,65 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    overflow: auto;
+    background: rgb(26 14 66 / .5);
+    animation: fade-in .18s ease-out;
+}
+
+/* A link that covers the backdrop, so a click outside the dialog goes back to the calendar. */
+.outside {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.dialog {
+    position: relative;
+    width: min(32rem, 100%);
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-radius: .9rem;
+    background: #fff;
+    box-shadow: 0 1.25rem 3rem rgb(26 14 66 / .35);
+    animation: pop-in .18s ease-out;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+h2:focus {
+    outline: none;
+}
+
+.close {
+    padding: 0 .4rem;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #6b6485;
+    text-decoration: none;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: translateY(.75rem) scale(.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .backdrop, .dialog {
+        animation: none;
+    }
+}

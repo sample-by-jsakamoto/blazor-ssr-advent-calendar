@@ -1,0 +1,12 @@
+@attribute [Stories("Calendar/CalendarGrid")]
+
+<Stories TComponent="CalendarGrid" Layout="typeof(FullFrameLayout)">
+
+    <Story Name="Default">
+        <Description>25 日分のカレンダーです。サインインしていないユーザーとして、インメモリデータベースのサンプルデータを <code>CalendarStore</code> 経由で読み込みます。</Description>
+        <Template>
+            <CalendarGrid @attributes="context.Args" />
+        </Template>
+    </Story>
+
+</Stories>

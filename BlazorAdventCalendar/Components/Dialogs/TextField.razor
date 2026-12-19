@@ -1,0 +1,12 @@
+@inherits InputText
+@* Derive from InputText instead of wrapping it. A wrapped input registers itself too late, and gets no client-side validation. *@
+
+<div class="field">
+    <label>
+        <DisplayName For="this.ValueExpression" />
+        <input @attributes="this.AdditionalAttributes" id="@this.IdAttributeValue" name="@this.NameAttributeValue" class="@this.CssClass" @bind="this.CurrentValueAsString" />
+    </label>
+    <div class="message">
+        <ValidationMessage For="this.ValueExpression" />
+    </div>
+</div>

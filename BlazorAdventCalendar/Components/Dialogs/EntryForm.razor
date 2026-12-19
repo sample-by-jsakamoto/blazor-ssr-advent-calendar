@@ -1,0 +1,26 @@
+<EditForm Model="this.Entry" FormName="entry" OnValidSubmit="this.OnSave" Enhance>
+    <DataAnnotationsValidator />
+
+    <TextField @bind-Value="this.Entry.Title" autocomplete="off" />
+    <TextField @bind-Value="this.Entry.Url" type="url" placeholder="記事の URL" autocomplete="off" />
+
+    <div class="actions">
+        <a class="button" href="">キャンセル</a>
+        <button class="button primary" type="submit">@this.SubmitText</button>
+    </div>
+</EditForm>
+
+@code {
+    /// <summary>フォームで編集する登録内容です。</summary>
+    // The name must match the [SupplyParameterFromForm] property of the page, because it becomes the field name prefix.
+    [Parameter, EditorRequired]
+    public CalendarEntry Entry { get; set; } = default!;
+
+    /// <summary>送信ボタンの文字列です。</summary>
+    [Parameter, EditorRequired]
+    public string SubmitText { get; set; } = "";
+
+    /// <summary>入力値が正しい状態でフォームが送信されたときに呼び出されます。</summary>
+    [Parameter]
+    public EventCallback OnSave { get; set; }
+}

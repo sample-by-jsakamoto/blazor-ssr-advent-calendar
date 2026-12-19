@@ -1,0 +1,35 @@
+@attribute [Stories("Dialogs/EntryForm")]
+
+<Stories TComponent="EntryForm" Layout="typeof(DialogContentLayout)">
+
+    <ArgType For="_ => _.Entry" Control="ControlType.None" />
+
+    <Story Name="Default">
+        <Description>記事を新しく登録するフォームです。ここではキャンセルのリンクをクリックしないでください。プレビュー枠が別のページに移動してしまいます。</Description>
+        <Arguments>
+            <Arg For="_ => _.Entry" Value="_newEntry" />
+            <Arg For="_ => _.SubmitText" Value='"登録"' />
+        </Arguments>
+        <Template>
+            <EntryForm @attributes="context.Args" />
+        </Template>
+    </Story>
+
+    <Story Name="Editing">
+        <Description>登録した記事を編集するフォームです。ここではキャンセルのリンクをクリックしないでください。プレビュー枠が別のページに移動してしまいます。</Description>
+        <Arguments>
+            <Arg For="_ => _.Entry" Value="_savedEntry" />
+            <Arg For="_ => _.SubmitText" Value='"保存"' />
+        </Arguments>
+        <Template>
+            <EntryForm @attributes="context.Args" />
+        </Template>
+    </Story>
+
+</Stories>
+
+@code {
+    private readonly CalendarEntry _newEntry = new();
+
+    private readonly CalendarEntry _savedEntry = SampleEntries.Create()[0];
+}

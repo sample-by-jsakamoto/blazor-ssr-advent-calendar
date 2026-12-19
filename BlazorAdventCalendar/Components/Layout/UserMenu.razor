@@ -1,0 +1,20 @@
+<div class="user-menu">
+    <AuthorizeView>
+        <Authorized>
+            <UserIcon UserId="@context.User.GetUserId()" />
+            <span>@context.User.Identity?.Name</span>
+            <form method="post" data-enhance @formname="sign-out" @onsubmit="this.OnSignOut">
+                <button class="button" type="submit">サインアウト</button>
+            </form>
+        </Authorized>
+        <NotAuthorized>
+            <a class="button" href="signin" data-enhance-nav="false">GitHub でサインイン</a>
+        </NotAuthorized>
+    </AuthorizeView>
+</div>
+
+@code {
+    /// <summary>サインイン中のユーザーがサインアウトのフォームを送信したときに呼び出されます。このコンポーネント自体はサインアウトを行いません。</summary>
+    [Parameter]
+    public EventCallback OnSignOut { get; set; }
+}

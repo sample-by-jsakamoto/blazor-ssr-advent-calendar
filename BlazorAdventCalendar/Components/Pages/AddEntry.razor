@@ -1,0 +1,56 @@
+@page "/add/{Day:int}"
+@attribute [Authorize]
+@inject CalendarStore Store
+@inject NavigationManager Navigation
+@inject DialogState DialogState
+
+<PageTitle>記事の登録</PageTitle>
+
+<CalendarGrid Inert="true" />
+
+<Dialog Title="@($"12 月 {this.Day} 日に記事を登録")">
+    @if (this._isTaken)
+    {
+        <p class="error">この日は、すでに登録されています。別の日を選んでください。</p>
+    }
+    <EntryForm Entry="this.Entry!" SubmitText="登録" OnSave="this.SaveAsync" />
+</Dialog>
+
+@code {
+    /// <summary>記事を登録する 12 月の日付です。URL から取得します。</summary>
+    [Parameter]
+    public int Day { get; set; }
+
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    [SupplyParameterFromForm]
+    private CalendarEntry? Entry { get; set; }
+
+    private bool _isTaken;
+
+    protected override async Task OnInitializedAsync()
+    {
+        this.DialogState.IsOpen = true;
+        this.Entry ??= new();
+        if (!AdventCalendar.Contains(this.Day))
+        {
+            this.Navigation.NotFound();
+            return;
+        }
+
+        // Always overwrite these values, because a crafted POST can contain them.
+        var user = (await this.AuthState).User;
+        this.Entry.Day = this.Day;
+        this.Entry.UserId = user.GetUserId()!;
+        this.Entry.UserName = user.Identity!.Name!;
+
+        this._isTaken = (await this.Store.GetEntriesAsync()).ContainsKey(this.Day);
+    }
+
+    private async Task SaveAsync()
+    {
+        this._isTaken = !await this.Store.TryAddAsync(this.Entry!);
+        if (!this._isTaken) this.Navigation.NavigateTo("");
+    }
+}

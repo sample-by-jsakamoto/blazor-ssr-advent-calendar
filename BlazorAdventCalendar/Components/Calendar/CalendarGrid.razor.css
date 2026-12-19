@@ -1,0 +1,22 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .5rem;
+}
+
+.day-of-week {
+    text-align: center;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #6b6485;
+}
+
+@media (max-width: 48rem) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .day-of-week, .blank {
+        display: none;
+    }
+}

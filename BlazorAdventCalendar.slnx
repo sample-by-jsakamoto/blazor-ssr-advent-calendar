@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BlazorAdventCalendar.Stories/BlazorAdventCalendar.Stories.csproj" />
+  <Project Path="BlazorAdventCalendar/BlazorAdventCalendar.csproj" />
+</Solution>

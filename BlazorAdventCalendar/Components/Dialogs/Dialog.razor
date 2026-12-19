@@ -1,0 +1,20 @@
+<div class="backdrop">
+    <a class="outside" href="" tabindex="-1" aria-hidden="true"></a>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <div class="heading">
+            <h2 id="dialog-title">@this.Title</h2>
+            <a class="close" href="" aria-label="閉じる">×</a>
+        </div>
+        @this.ChildContent
+    </div>
+</div>
+
+@code {
+    /// <summary>ダイアログの上部に表示するタイトルです。</summary>
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = "";
+
+    /// <summary>ダイアログの内容です。</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

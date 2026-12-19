@@ -1,0 +1,35 @@
+@inject CalendarStore Store
+
+<div class="grid" inert="@this.Inert">
+    @foreach (var dayOfWeek in "日月火水木金土")
+    {
+        <div class="day-of-week">@dayOfWeek</div>
+    }
+    @for (var i = 0; i < AdventCalendar.LeadingBlanks; i++)
+    {
+        <div class="blank"></div>
+    }
+    @for (var day = 1; day <= AdventCalendar.LastDay; day++)
+    {
+        <CalendarCell @key="day" Day="day" Entry="this._entries.GetValueOrDefault(day)" CurrentUserId="@this._currentUserId" />
+    }
+</div>
+
+@code {
+    /// <summary>カレンダーに inert 属性を付けるかどうかです。ダイアログを表示するページが指定し、ダイアログの背後のカレンダーにフォーカスが移らないようにします。</summary>
+    [Parameter]
+    public bool Inert { get; set; }
+
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    private IReadOnlyDictionary<int, CalendarEntry> _entries = new Dictionary<int, CalendarEntry>();
+
+    private string? _currentUserId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        this._currentUserId = (await this.AuthState).User.GetUserId();
+        this._entries = await this.Store.GetEntriesAsync();
+    }
+}

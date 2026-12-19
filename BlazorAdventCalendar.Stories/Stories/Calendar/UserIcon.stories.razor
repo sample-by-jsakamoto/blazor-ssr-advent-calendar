@@ -1,0 +1,14 @@
+@attribute [Stories("Calendar/UserIcon")]
+
+<Stories TComponent="UserIcon" Layout="typeof(CenteredLayout)">
+
+    <Story Name="Default">
+        <Arguments>
+            <Arg For="_ => _.UserId" Value='"583231"' />
+        </Arguments>
+        <Template>
+            <UserIcon @attributes="context.Args" />
+        </Template>
+    </Story>
+
+</Stories>

@@ -1,0 +1,6 @@
+.header-color {
+    padding: 1rem 1.5rem;
+    border-radius: .6rem;
+    color: #fff;
+    background: linear-gradient(120deg, #3b1c9c, #6a3de0 60%, #8f5bf0);
+}

@@ -1,0 +1,18 @@
+@page "/not-found"
+@inject DialogState DialogState
+
+<PageTitle>ページが見つかりません</PageTitle>
+
+<CalendarGrid Inert="true" />
+
+<Dialog Title="ページが見つかりません">
+    <p>お探しのページはありません。</p>
+    <a class="button" href="">カレンダーに戻る</a>
+</Dialog>
+
+@code {
+    protected override void OnInitialized()
+    {
+        this.DialogState.IsOpen = true;
+    }
+}

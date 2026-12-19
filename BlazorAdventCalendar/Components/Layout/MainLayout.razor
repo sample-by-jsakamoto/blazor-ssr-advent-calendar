@@ -1,0 +1,49 @@
+@using Microsoft.AspNetCore.Authentication
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Navigation
+@inject DialogState DialogState
+
+<div class="page">
+    @* The page renders after this layout, so the layout learns about the dialog through DialogState and renders again. *@
+    <div inert="@this.DialogState.IsOpen">
+        <SiteHeader OnSignOut="this.SignOutAsync" />
+    </div>
+    <main>
+        @this.Body
+    </main>
+</div>
+
+@code {
+    // The header gets only a callback, so that its components stay free of server-only types and can appear in the story app.
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        this.DialogState.Changed += this.OnDialogStateChanged;
+    }
+
+    private async void OnDialogStateChanged()
+    {
+        try
+        {
+            await this.InvokeAsync(this.StateHasChanged);
+        }
+        catch (Exception e)
+        {
+            await this.DispatchExceptionAsync(e);
+        }
+    }
+
+    private async Task SignOutAsync()
+    {
+        await this.HttpContext.SignOutAsync();
+        this.Navigation.NavigateTo("");
+    }
+
+    public void Dispose()
+    {
+        this.DialogState.Changed -= this.OnDialogStateChanged;
+    }
+}

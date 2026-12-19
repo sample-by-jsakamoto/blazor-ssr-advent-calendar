@@ -1,0 +1,19 @@
+@attribute [Stories("Dialogs/Dialog")]
+
+<Stories TComponent="Dialog">
+
+    <Story Name="Default">
+        <Arguments>
+            <Arg For="_ => _.Title" Value='"12 月 17 日に記事を登録"' />
+            <Arg For="_ => _.ChildContent" Value="_content" />
+        </Arguments>
+        <Template>
+            <Dialog @attributes="context.Args" />
+        </Template>
+    </Story>
+
+</Stories>
+
+@code {
+    private RenderFragment _content = @<p>ダイアログの中身です。</p>;
+}

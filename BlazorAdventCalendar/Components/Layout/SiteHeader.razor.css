@@ -1,0 +1,20 @@
+header {
+    color: #fff;
+    background: linear-gradient(120deg, #3b1c9c, #6a3de0 60%, #8f5bf0);
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3.5vw, 1.9rem);
+}

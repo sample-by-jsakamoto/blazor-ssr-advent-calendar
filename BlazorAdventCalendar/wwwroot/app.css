@@ -1,0 +1,54 @@
+*, ::before, ::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    color: #241b45;
+    background: #efebfa;
+}
+
+a {
+    color: #4a25b8;
+}
+
+.button {
+    display: inline-block;
+    padding: .4rem .9rem;
+    border: 1px solid #b9b2d0;
+    border-radius: .4rem;
+    font: inherit;
+    font-size: .85rem;
+    color: #3b2a75;
+    background: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #f3effd;
+}
+
+.button.primary {
+    border-color: #5a34c9;
+    color: #fff;
+    background: #5a34c9;
+}
+
+.button.primary:hover {
+    background: #4a25b8;
+}
+
+.button.danger {
+    border-color: #c62840;
+    color: #c62840;
+}
+
+.invalid {
+    outline: 2px solid #c62840;
+}
+
+.validation-message, .error {
+    color: #c62840;
+}

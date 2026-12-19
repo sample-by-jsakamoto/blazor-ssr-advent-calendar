@@ -1,0 +1,64 @@
+.cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    min-height: 8.5rem;
+    padding: .6rem;
+    border-radius: .6rem;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(59 28 156 / .15);
+}
+
+.empty {
+    background: #faf8ff;
+}
+
+.day {
+    font-weight: 700;
+    color: #5a34c9;
+}
+
+.add {
+    /* Center on the whole cell, not on the space below the day number. */
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: auto;
+    border: 2px dashed #a893e6;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+/* Draw the plus with two bars. A "+" character sits off center, and how far depends on the font. */
+.add::before, .add::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 1rem;
+    height: 2px;
+    border-radius: 1px;
+    background: #5a34c9;
+}
+
+.add::after {
+    transform: rotate(90deg);
+}
+
+.add:hover {
+    border-style: solid;
+    background: #ece6fd;
+}
+
+.edit {
+    align-self: flex-end;
+    margin-top: auto;
+}
+
+@media (max-width: 48rem) {
+    .cell {
+        min-height: 5rem;
+    }
+}

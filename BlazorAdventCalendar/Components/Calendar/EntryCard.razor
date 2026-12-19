@@ -1,0 +1,11 @@
+<div class="user">
+    <UserIcon UserId="@this.Entry.UserId" />
+    <span>@this.Entry.UserName</span>
+</div>
+<a class="title" href="@this.Entry.Url" target="_blank" rel="noopener">@this.Entry.Title</a>
+
+@code {
+    /// <summary>表示する記事です。登録したユーザーの名前とアバターも表示します。</summary>
+    [Parameter, EditorRequired]
+    public CalendarEntry Entry { get; set; } = default!;
+}

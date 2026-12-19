@@ -1,0 +1,39 @@
+@attribute [Stories("Dialogs/TextField")]
+
+<Stories TComponent="TextField" Layout="typeof(DialogContentLayout)">
+
+    @* @bind-Value in the templates gives these three, because the Controls panel cannot make a ValueExpression. *@
+    <ArgType For="_ => _.Value" Hidden="true" />
+    <ArgType For="_ => _.ValueChanged" Hidden="true" />
+    <ArgType For="_ => _.ValueExpression" Hidden="true" />
+    @* DisplayName only names the field in type-conversion errors, which a string field never has. *@
+    <ArgType For="_ => _.DisplayName" Hidden="true" />
+    <ArgType For="_ => _.AdditionalAttributes" Hidden="true" />
+
+    <Story Name="Default">
+        <Description>記事タイトルの入力欄です。ラベルはモデルの Display 属性から、エラーメッセージは検証属性から取得します。</Description>
+        <Template>
+            <EditForm Model="_titleModel" Context="editContext">
+                <DataAnnotationsValidator />
+                <TextField @bind-Value="_titleModel.Title" @attributes="context.Args" />
+            </EditForm>
+        </Template>
+    </Story>
+
+    <Story Name="Url">
+        <Description>記事 URL の入力欄です。</Description>
+        <Template>
+            <EditForm Model="_urlModel" Context="editContext">
+                <DataAnnotationsValidator />
+                <TextField @bind-Value="_urlModel.Url" type="url" @attributes="context.Args" />
+            </EditForm>
+        </Template>
+    </Story>
+
+</Stories>
+
+@code {
+    private readonly CalendarEntry _titleModel = new();
+
+    private readonly CalendarEntry _urlModel = new();
+}

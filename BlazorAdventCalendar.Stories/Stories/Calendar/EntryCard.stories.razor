@@ -1,0 +1,20 @@
+@attribute [Stories("Calendar/EntryCard")]
+
+<Stories TComponent="EntryCard" Layout="typeof(CenteredLayout)">
+
+    <ArgType For="_ => _.Entry" Control="ControlType.None" />
+
+    <Story Name="Default">
+        <Arguments>
+            <Arg For="_ => _.Entry" Value="_entry" />
+        </Arguments>
+        <Template>
+            <EntryCard @attributes="context.Args" />
+        </Template>
+    </Story>
+
+</Stories>
+
+@code {
+    private readonly CalendarEntry _entry = SampleEntries.Create()[0];
+}

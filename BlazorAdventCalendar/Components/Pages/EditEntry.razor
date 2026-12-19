@@ -1,0 +1,63 @@
+@page "/edit/{Day:int}"
+@attribute [Authorize]
+@inject CalendarStore Store
+@inject NavigationManager Navigation
+@inject DialogState DialogState
+
+<PageTitle>記事の編集</PageTitle>
+
+<CalendarGrid Inert="true" />
+
+@* Render nothing until the owner is checked. Calling NotFound() after the forms have rendered throws. *@
+@if (this._isOwner)
+{
+    <Dialog Title="@($"12 月 {this.Day} 日の記事を編集")">
+        <EntryForm Entry="this.Entry!" SubmitText="保存" OnSave="this.SaveAsync" />
+        <LeaveForm OnLeave="this.LeaveAsync" />
+    </Dialog>
+}
+
+@code {
+    /// <summary>登録内容を編集する 12 月の日付です。URL から取得します。</summary>
+    [Parameter]
+    public int Day { get; set; }
+
+    [CascadingParameter]
+    private Task<AuthenticationState> AuthState { get; set; } = default!;
+
+    [SupplyParameterFromForm(FormName = "entry")]
+    private CalendarEntry? Entry { get; set; }
+
+    private bool _isOwner;
+
+    protected override async Task OnInitializedAsync()
+    {
+        this.DialogState.IsOpen = true;
+        var userId = (await this.AuthState).User.GetUserId();
+        var saved = (await this.Store.GetEntriesAsync()).GetValueOrDefault(this.Day);
+        if (saved is null || saved.UserId != userId)
+        {
+            this.Navigation.NotFound();
+            return;
+        }
+
+        // Always overwrite these values, because a crafted POST can contain them.
+        this.Entry ??= new() { Title = saved.Title, Url = saved.Url };
+        this.Entry.Day = saved.Day;
+        this.Entry.UserId = saved.UserId;
+        this.Entry.UserName = saved.UserName;
+        this._isOwner = true;
+    }
+
+    private async Task SaveAsync()
+    {
+        await this.Store.TryUpdateAsync(this.Entry!);
+        this.Navigation.NavigateTo("");
+    }
+
+    private async Task LeaveAsync()
+    {
+        await this.Store.TryRemoveAsync(this.Day, this.Entry!.UserId);
+        this.Navigation.NavigateTo("");
+    }
+}

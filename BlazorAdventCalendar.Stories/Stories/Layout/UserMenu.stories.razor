@@ -1,0 +1,25 @@
+@attribute [Stories("Layout/UserMenu")]
+
+<Stories TComponent="UserMenu" Layout="typeof(UserMenuLayout)">
+
+    <Story Name="Default">
+        <Description>サインインしていないユーザー向けのメニューです。ここではサインインのリンクをクリックしないでください。プレビュー枠が別のページに移動してしまいます。</Description>
+        <Template>
+            <UserMenu @attributes="context.Args" />
+        </Template>
+    </Story>
+
+    <Story Name="Signed In">
+        <Description>サインイン中のユーザー向けのメニューです。サインアウトボタンをクリックすると OnSignOut が呼び出され、Actions パネルに記録されます。</Description>
+        <Template>
+            <CascadingValue Value="_signedIn">
+                <UserMenu @attributes="context.Args" />
+            </CascadingValue>
+        </Template>
+    </Story>
+
+</Stories>
+
+@code {
+    private readonly Task<AuthenticationState> _signedIn = SampleUsers.SignedIn();
+}

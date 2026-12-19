@@ -1,0 +1,44 @@
+@attribute [Stories("Calendar/CalendarCell")]
+
+<Stories TComponent="CalendarCell" Layout="typeof(CalendarColumnLayout)">
+
+    <ArgType For="_ => _.Entry" Control="ControlType.None" />
+
+    <Story Name="Default">
+        <Description>空いている日です。記事を登録するボタンを表示します。</Description>
+        <Arguments>
+            <Arg For="_ => _.Day" Value="2" />
+        </Arguments>
+        <Template>
+            <CalendarCell @attributes="context.Args" />
+        </Template>
+    </Story>
+
+    <Story Name="Registered by Another User">
+        <Description>他のユーザーが登録した日です。編集ボタンなしで記事を表示します。</Description>
+        <Arguments>
+            <Arg For="_ => _.Day" Value="_entry.Day" />
+            <Arg For="_ => _.Entry" Value="_entry" />
+        </Arguments>
+        <Template>
+            <CalendarCell @attributes="context.Args" />
+        </Template>
+    </Story>
+
+    <Story Name="Registered by the Current User">
+        <Description>サインイン中のユーザー自身が登録した日です。編集ボタンを表示します。</Description>
+        <Arguments>
+            <Arg For="_ => _.Day" Value="_entry.Day" />
+            <Arg For="_ => _.Entry" Value="_entry" />
+            <Arg For="_ => _.CurrentUserId" Value="_entry.UserId" />
+        </Arguments>
+        <Template>
+            <CalendarCell @attributes="context.Args" />
+        </Template>
+    </Story>
+
+</Stories>
+
+@code {
+    private readonly CalendarEntry _entry = SampleEntries.Create()[0];
+}

@@ -1,0 +1,11 @@
+/* Enhanced navigation resets the scroll position of the window, so scroll this element instead. */
+.page {
+    height: 100dvh;
+    overflow: auto;
+}
+
+main {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}

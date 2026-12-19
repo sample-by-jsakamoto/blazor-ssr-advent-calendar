@@ -1,0 +1,10 @@
+<form method="post" data-enhance @formname="leave" @onsubmit="this.OnLeave">
+    <span>この日の登録を削除します。</span>
+    <button class="button danger" type="submit">参加を取りやめる</button>
+</form>
+
+@code {
+    /// <summary>ユーザーが参加を取り消すフォームを送信したときに呼び出されます。</summary>
+    [Parameter]
+    public EventCallback OnLeave { get; set; }
+}

@@ -1,0 +1,30 @@
+<section class="cell @(this.Entry is null ? "empty" : "filled")">
+    <span class="day">@this.Day</span>
+    @if (this.Entry is null)
+    {
+        @* Signing in leaves the site, which enhanced navigation cannot follow. *@
+        <a class="add" href="add/@this.Day" data-enhance-nav="@(this.CurrentUserId is null ? "false" : null)" aria-label="12 月 @this.Day 日に記事を登録"></a>
+    }
+    else
+    {
+        <EntryCard Entry="this.Entry" />
+        @if (this.Entry.UserId == this.CurrentUserId)
+        {
+            <a class="button edit" href="edit/@this.Day" aria-label="12 月 @this.Day 日の記事を編集">編集</a>
+        }
+    }
+</section>
+
+@code {
+    /// <summary>このマスが表示する 12 月の日付です。</summary>
+    [Parameter, EditorRequired]
+    public int Day { get; set; }
+
+    /// <summary>その日に登録されている記事です。空いている日の場合は null です。</summary>
+    [Parameter]
+    public CalendarEntry? Entry { get; set; }
+
+    /// <summary>サインイン中のユーザーの GitHub ユーザー ID です。登録した本人と一致する場合、編集ボタンを表示します。</summary>
+    [Parameter]
+    public string? CurrentUserId { get; set; }
+}

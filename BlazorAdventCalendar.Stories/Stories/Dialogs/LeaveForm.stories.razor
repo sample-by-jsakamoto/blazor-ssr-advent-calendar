@@ -1,0 +1,12 @@
+@attribute [Stories("Dialogs/LeaveForm")]
+
+<Stories TComponent="LeaveForm" Layout="typeof(DialogContentLayout)">
+
+    <Story Name="Default">
+        <Description>参加を取りやめるフォームです。編集ダイアログの下部に表示します。ボタンをクリックすると OnLeave が呼び出され、Actions パネルに記録されます。</Description>
+        <Template>
+            <LeaveForm @attributes="context.Args" />
+        </Template>
+    </Story>
+
+</Stories>

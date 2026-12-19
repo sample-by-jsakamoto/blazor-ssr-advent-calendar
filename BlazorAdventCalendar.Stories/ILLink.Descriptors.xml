@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Keeps the built-in layouts of Blazing Story in the published app.
+  Without this, IL trimming removes the constructor of a layout that only the Layout parameter of Stories or Story refers to,
+  and its stories fail with "CtorNotLocated". Remove this file after Blazing Story fixes it.
+-->
+<linker>
+  <assembly fullname="BlazingStory">
+    <type fullname="BlazingStory.Components.Layouts.CenteredLayout" preserve="all" />
+    <type fullname="BlazingStory.Components.Layouts.FullFrameLayout" preserve="all" />
+    <type fullname="BlazingStory.Components.Layouts.NoMarginLayout" preserve="all" />
+  </assembly>
+</linker>
