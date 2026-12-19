@@ -28,6 +28,8 @@ public class CalendarEntry
     [Display(Name = "記事 URL")]
     [Required(ErrorMessage = "{0}を入力してください。")]
     [MaxLength(400, ErrorMessage = "{0}は {1} 文字以内で入力してください。")]
-    [Url(ErrorMessage = "{0}には URL を入力してください。")]
+    // Links are public at once, so accept only articles on these two sites to keep phishing sites out.
+    [RegularExpression(@"https://(qiita\.com/[^/?#]+/items|zenn\.dev/(p/)?[^/?#]+/articles)/[0-9a-z_-]+",
+        ErrorMessage = "{0}は Qiita か Zenn の記事の URL を入力してください。")]
     public string Url { get; set; } = "";
 }
