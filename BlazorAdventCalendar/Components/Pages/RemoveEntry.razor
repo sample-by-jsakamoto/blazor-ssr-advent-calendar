@@ -1,0 +1,41 @@
+@page "/remove/{Day:int}"
+@attribute [Authorize(Policy = Policies.Admin)]
+@inject CalendarStore Store
+@inject NavigationManager Navigation
+@inject DialogState DialogState
+
+<PageTitle>登録の削除</PageTitle>
+
+<CalendarGrid Inert="true" />
+
+@if (this._entry is not null)
+{
+    <Dialog Title="@($"12 月 {this.Day} 日の登録を削除")">
+        <RemoveForm Entry="this._entry" OnRemove="this.RemoveAsync" />
+    </Dialog>
+}
+
+@code {
+    /// <summary>登録を削除する 12 月の日付です。URL から取得します。</summary>
+    [Parameter]
+    public int Day { get; set; }
+
+    [SupplyParameterFromForm]
+    private string? OwnerId { get; set; }
+
+    private CalendarEntry? _entry;
+
+    protected override async Task OnInitializedAsync()
+    {
+        this.DialogState.IsOpen = true;
+        this._entry = (await this.Store.GetEntriesAsync()).GetValueOrDefault(this.Day);
+        if (this._entry is null) this.Navigation.NotFound();
+    }
+
+    private async Task RemoveAsync()
+    {
+        // Use the posted owner. Someone else may have taken the day while the dialog was open.
+        await this.Store.TryRemoveAsync(this.Day, this.OwnerId ?? "");
+        this.Navigation.NavigateTo("");
+    }
+}

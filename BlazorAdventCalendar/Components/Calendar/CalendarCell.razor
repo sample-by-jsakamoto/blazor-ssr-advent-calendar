@@ -12,6 +12,12 @@
         {
             <a class="button edit" href="edit/@this.Day" aria-label="12 月 @this.Day 日の記事を編集">編集</a>
         }
+        else
+        {
+            <AuthorizeView Policy="@Policies.Admin">
+                <a class="button danger edit" href="remove/@this.Day" aria-label="12 月 @this.Day 日の登録を削除">削除</a>
+            </AuthorizeView>
+        }
     }
 </section>
 

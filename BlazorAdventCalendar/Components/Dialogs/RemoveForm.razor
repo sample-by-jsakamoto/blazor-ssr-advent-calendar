@@ -1,0 +1,24 @@
+<form method="post" data-enhance @formname="remove" @onsubmit="this.OnRemove">
+    <input type="hidden" name="OwnerId" value="@this.Entry.UserId" />
+    <p>@this.Entry.UserName さんの登録を、管理者として削除します。</p>
+    <dl>
+        <dt>記事タイトル</dt>
+        <dd>@this.Entry.Title</dd>
+        <dt>記事 URL</dt>
+        <dd>@this.Entry.Url</dd>
+    </dl>
+    <div class="actions">
+        <a class="button" href="">キャンセル</a>
+        <button class="button danger" type="submit">削除する</button>
+    </div>
+</form>
+
+@code {
+    /// <summary>管理者が削除しようとしている登録内容です。</summary>
+    [Parameter, EditorRequired]
+    public CalendarEntry Entry { get; set; } = default!;
+
+    /// <summary>管理者が登録を削除するフォームを送信したときに呼び出されます。</summary>
+    [Parameter]
+    public EventCallback OnRemove { get; set; }
+}

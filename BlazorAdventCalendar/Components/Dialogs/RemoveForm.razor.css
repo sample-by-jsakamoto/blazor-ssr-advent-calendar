@@ -1,0 +1,20 @@
+p {
+    margin: 0 0 1rem;
+}
+
+dt {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #6b6485;
+}
+
+dd {
+    margin: .2rem 0 .8rem;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .6rem;
+}

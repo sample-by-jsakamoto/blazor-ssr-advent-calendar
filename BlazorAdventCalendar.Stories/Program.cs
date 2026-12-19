@@ -1,4 +1,5 @@
 using BlazorAdventCalendar.Data;
+using BlazorAdventCalendar.Security;
 using BlazorAdventCalendar.Stories;
 using BlazorAdventCalendar.Stories.Services;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -24,7 +25,7 @@ builder.Services.AddDbContextFactory<CalendarDbContext>(options => options.UseIn
 builder.Services.AddSingleton<CalendarStore>();
 
 // The calendar components read the sign-in state, so provide a user who is not signed in.
-builder.Services.AddAuthorizationCore();
+builder.Services.AddAuthorizationCore(options => options.AddPolicy(Policies.Admin, policy => policy.RequireAssertion(_ => false)));
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddSingleton<AuthenticationStateProvider, AnonymousAuthenticationStateProvider>();
 

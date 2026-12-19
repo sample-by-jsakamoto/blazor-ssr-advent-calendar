@@ -1,0 +1,21 @@
+@attribute [Stories("Dialogs/RemoveForm")]
+
+<Stories TComponent="RemoveForm" Layout="typeof(DialogContentLayout)">
+
+    <ArgType For="_ => _.Entry" Control="ControlType.None" />
+
+    <Story Name="Default">
+        <Description>管理者が他のユーザーの登録を削除するフォームです。削除ボタンをクリックすると OnRemove が呼び出され、Actions パネルに記録されます。ここではキャンセルのリンクをクリックしないでください。プレビュー枠が別のページに移動してしまいます。</Description>
+        <Arguments>
+            <Arg For="_ => _.Entry" Value="_entry" />
+        </Arguments>
+        <Template>
+            <RemoveForm @attributes="context.Args" />
+        </Template>
+    </Story>
+
+</Stories>
+
+@code {
+    private readonly CalendarEntry _entry = SampleEntries.Create()[0];
+}

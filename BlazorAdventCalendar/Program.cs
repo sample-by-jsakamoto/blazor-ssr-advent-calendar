@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using AspNet.Security.OAuth.GitHub;
 using BlazorAdventCalendar.Components;
 using BlazorAdventCalendar.Components.Layout;
@@ -24,7 +25,9 @@ builder.Services.AddAuthentication(options =>
     })
     .AddCookie()
     .AddGitHub(options => builder.Configuration.Bind("GitHub", options));
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorizationBuilder()
+    // The numeric GitHub user ID of the administrator. Nobody is the administrator when it is not set.
+    .AddPolicy(Policies.Admin, policy => policy.RequireClaim(ClaimTypes.NameIdentifier, builder.Configuration["AdminUserId"] ?? ""));
 builder.Services.AddCascadingAuthenticationState();
 
 var app = builder.Build();
