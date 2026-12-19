@@ -28,6 +28,9 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
+      - name: Install .NET WebAssembly tools
+        run: dotnet workload install wasm-tools
+
       # Only the deployment needs this package, so the project file in the repository does not have it.
       - name: Add PublishSPAforGitHubPages.Build
         run: dotnet add BlazorAdventCalendar.Stories package PublishSPAforGitHubPages.Build

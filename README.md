@@ -19,7 +19,7 @@ Blazor の静的サーバーサイドレンダリング (静的 SSR) だけで�
 | `BlazorAdventCalendar.Stories` | サイトの UI コンポーネントを一覧・操作できる [Blazing Story](https://github.com/jsakamoto/BlazingStory) アプリ (Blazor WebAssembly) |
 
 ストーリーアプリは GitHub Pages で公開しています。
-https://sample-by-jsakamoto.github.io/blazor-ssr-advent-calender/
+https://sample-by-jsakamoto.github.io/blazor-ssr-advent-calendar/
 
 ## ローカルで動かす
 
